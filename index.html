@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="style.css">
+     <script src="script.js" defer></script>
+   <title>PawMart | Pet Care & Supplies</title>
+</head>
+<body>
+     <header>
+        <nav class="nav"><div class="logo">🐾 PawMart<span>Picks</span></div>
+        <div class="navlinks">
+            <a href="#shop">Shop</a>
+            <a href="#benefits">Why PawMart?</a>
+            <a href="#footer">Contact</a></div>
+            <button class="cart-btn" onclick="openCart()">🛒 Cart <span id="cartCount">0</span></button></nav>
+        </header>
+<main>
+<section class="hero"><div><div class="eyebrow">Happy pets, happy homes</div>
+    <h1>Everything your pet needs.</h1>
+    <p>Discover everyday essentials, tasty treats, cozy comforts, and care products for the furry family members you love.</p>
+    <button class="primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop the collection →</button></div>
+    <div class="hero-art">🐶 🐱</div>
+</section>
+<section class="section" id="shop">
+    <div class="section-head"><div>
+        <h2>Shop pet essentials</h2>
+        <p class="muted">Thoughtful picks for every tail, paw, and whisker.</p></div>
+        <div class="tools"><input id="search" type="search" placeholder="Search products..." oninput="renderProducts()">
+            <select id="sort" onchange="renderProducts()">
+                <option value="featured">Featured</option>
+                <option value="low">Price: low to high</option>
+                <option value="high">Price: high to low</option></select></div>
+            </div>
+   <div class="categories" id="categories"></div>
+   <div class="products" id="products"></div>
+</section>
+<section class="section" id="benefits">
+    <div class="section-head"><div>
+        <h2>A little more love in every order</h2>
+        <p class="muted">A simple, friendly shopping experience for pet parents.</p></div>
+    </div>
+    <div class="benefits"><div class="benefit"><span class="emoji">🚚</span><div>
+        <b>Convenient shopping</b>
+        <span class="muted">Browse pet essentials in one place.</span></div>
+    </div>
+    <div class="benefit">
+        <span class="emoji">💚</span><div>
+            <b>Pet-first picks</b>
+            <span class="muted">Useful products for daily care and play.</span></div>
+        </div>
+        <div class="benefit"><span class="emoji">🔒</span><div>
+            <b>Simple checkout demo</b>
+            <span class="muted">Review your order before placing it.</span></div></div></div>
+</section>
+</main><footer class="footer" id="footer">
+    <div class="logo" style="color:#fff">🐾 PawMart<span>Picks</span></div>
+    <p>Made with love for pets and the people who care for them.</p>
+    <small>© 2026 PawMart Picks · Demo storefront</small>
+</footer>
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawer-head">
+    <h2>Your cart</h2>
+    <button class="close" onclick="closeCart()">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="total"><div class="total-line">
+        <span>Subtotal</span>
+        <b id="subtotal">₱0.00</b></div>
+        <div class="total-line muted">
+            <span>Shipping</span>
+            <span>Calculated at checkout</span></div>
+            <button class="primary checkout" onclick="checkout()">Continue to checkout</button></div></aside>
+    </div>
+<div class="modal" id="checkoutModal"><div class="modal-card"><div class="drawer-head">
+    <h2>Checkout</h2>
+    <button class="close" onclick="closeCheckout()">×</button></div>
+    <p class="muted">Enter your details to place this demo order.</p>
+    <form id="checkoutForm" onsubmit="placeOrder(event)">
+        <label>Full name</label>
+        <input required id="customerName" placeholder="Your name">
+        <label>Email address</label>
+        <input required type="email" id="customerEmail" placeholder="you@example.com">
+        <label>Delivery address</label>
+        <input required id="customerAddress" placeholder="Street, barangay, city">
+        <div class="notice">Demo only: no payment will be collected and no order will be sent to a store.</div>
+        <button class="primary checkout" type="submit">Place demo order</button></form></div>
+    </div>
+</body>
+</html>
